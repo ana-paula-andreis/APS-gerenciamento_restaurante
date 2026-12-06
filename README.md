@@ -16,7 +16,7 @@ Sistema para gerenciar o fluxo operacional de um restaurante: cadastro de mesas,
 
 ## Documentação completa
 
-📄 [**DocumentacaoProjeto.md**](Documentação%20do%20Projeto.md): escopo, requisitos (RF, RNF, RN), diagrama e documentação dos casos de uso, modelos conceitual e de domínio, máquina de estados, mapa do site e telas, considerações finais e referências.
+📄 [**DocumentacaoProjeto.md**](DocumentacaoProjeto.md): escopo, requisitos (RF, RNF, RN), diagrama e documentação dos casos de uso, modelos conceitual e de domínio, máquina de estados, mapa do site e telas, considerações finais e referências.
 
 ## Conclusão / Aprendizado
 
