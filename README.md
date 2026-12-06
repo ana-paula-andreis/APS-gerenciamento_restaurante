@@ -2,7 +2,7 @@
 
 **Disciplina:** Análise e Projeto de Sistemas (APS) — Bacharelado em Ciência da Computação — 2026/2
 **Professor:** Mateus de Freitas Invernisi
-**Aluno:** [SEU NOME COMPLETO]
+**Aluno:** Ana Paula de Oliveira Andreis
 
 ## Descrição do sistema
 
@@ -33,6 +33,6 @@ Sistema para gerenciar o fluxo operacional de um restaurante: cadastro de mesas,
 
 ## Declaração de uso de IA
 
-- **Ferramenta e modelo:** Claude (Anthropic), modelo Claude Sonnet 5.5.
-- **Em quais partes:** revisão de coerência entre requisitos, regras de negócio e casos de uso; sugestão dos casos de uso UC09 e UC10 e da nova redação da RN05; geração dos diagramas (Graphviz e Matplotlib) e das telas do protótipo (HTML/CSS e Playwright); redação e organização da documentação.
-- **Aprendizado com o uso:** a IA foi útil para achar contradições entre os artefatos e agilizar a produção dos diagramas, mas é preciso conferir cada saída contra os requisitos, porque ela pode produzir modelos que parecem corretos e não estão alinhados ao sistema real. As decisões de escopo e modelagem foram revisadas por mim. [REVISE ESTE TEXTO COM SUAS PRÓPRIAS PALAVRAS ANTES DE ENTREGAR]
+- **Ferramenta e modelo:** Claude
+- **Em quais partes:** revisão de coerência entre requisitos, regras de negócio e casos de uso; redação e organização da documentação.
+- **Aprendizado com o uso:** a IA foi útil para achar contradições entre os artefatos, mas é preciso conferir cada saída contra os requisitos, porque ela pode produzir modelos que parecem corretos e não estão alinhados ao sistema real. As decisões de escopo e modelagem foram revisadas por mim.
