@@ -1,7 +1,9 @@
 # Sistema de Gerenciamento de Restaurante
 
 **Disciplina:** Análise e Projeto de Sistemas (APS) — Bacharelado em Ciência da Computação — 2026/2
+
 **Professor:** Mateus de Freitas Invernisi
+
 **Aluno:** Ana Paula de Oliveira Andreis
 
 ## Descrição do sistema
