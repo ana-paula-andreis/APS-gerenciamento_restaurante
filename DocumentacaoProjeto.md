@@ -12,8 +12,7 @@
 3. [Fase de projeto](#3-fase-de-projeto)
    - 3.1 [Modelo de domínio](#31-diagrama-de-classes--modelo-de-domínio) · 3.2 [Máquina de estados](#32-segundo-diagrama-uml--máquina-de-estados-do-pedido)
 4. [Protótipo do sistema](#4-protótipo-do-sistema)
-5. [Considerações finais](#5-considerações-finais)
-6. [Referências](#6-referências)
+
 
 ---
 
