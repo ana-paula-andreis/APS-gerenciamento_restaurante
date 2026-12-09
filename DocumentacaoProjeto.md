@@ -157,16 +157,6 @@
 
 *Figura 2 — Entidades do domínio e relacionamentos, sem atributos nem métodos. `Pessoa` é abstrata e generaliza `Cliente` e `Funcionario`.*
 
-| Entidade | Casos de uso que a manipulam |
-| --- | --- |
-| Restaurante | todos (contêiner das demais entidades) |
-| Mesa | UC01, UC03, UC06, UC08 |
-| Item do Cardápio | UC02, UC04 |
-| Pedido | UC03, UC04, UC05, UC06, UC08 |
-| Pagamento | UC06, UC07 |
-| Cliente | UC09 |
-| Funcionário | UC10 |
-
 ---
 
 ## 3. Fase de projeto
@@ -205,8 +195,6 @@
 ![Máquina de estados do Pedido](img/04-maquina-de-estados.png)
 
 *Figura 4 — Estados e transições do `Pedido`. Notação: `evento [guarda] / ação`.*
-
-**Justificativa.** O ciclo de vida do pedido é o comportamento mais crítico do sistema (RF09, RN03, RN05). A máquina de estados mostra a ordem obrigatória das transições, o estado final `Entregue` (em que `avancar_status()` não altera nada, UC05 fluxo 4a) e o momento em que a mesa é ocupada (abertura, RN02) e liberada (fechamento, RF12). Ela corresponde diretamente ao padrão State do modelo de domínio.
 
 ---
 
@@ -271,25 +259,3 @@ O sistema funciona em modo texto com menu numerado (RNF02). Por isso, o protóti
 
 ---
 
-## 5. Considerações finais
-
-### 5.1 Principais desafios
-
-- **Manter os artefatos coerentes entre si.** Ao cruzar requisitos, casos de uso e classes, apareceram inconsistências: a RN05 contradizia o fluxo do UC06, e os requisitos RF03 e RF04 não tinham caso de uso. Foi preciso reescrever a RN05 e criar UC09 e UC10.
-- **Escolher a granularidade dos casos de uso.** Decidir que "Lançar Itens" e "Aplicar Taxa ou Desconto" seriam casos incluídos (UC04 e UC07), e não passos soltos dos fluxos principais, exigiu distinguir comportamento reutilizável de simples passo.
-- **Modelar sem acoplar ao código.** O modelo conceitual não deveria trazer detalhes de implementação, enquanto o de domínio já precisa deles; separar os dois evitou misturar níveis de abstração.
-- **Prototipar um sistema em modo texto.** Sem interface gráfica, foi preciso adaptar a ideia de "mapa do site" para um mapa de navegação do menu numerado.
-
-### 5.2 Aprendizados da integração entre análise e projeto
-
-- Cada requisito deve ter dono: a matriz de rastreabilidade (RF → UC → classes → telas) revela requisitos órfãos e classes sem motivo.
-- As regras de negócio guiam o projeto: RN03 virou o padrão State e RN04 virou o padrão Strategy, o que cumpre o RNF04.
-- Verificar os fluxos alternativos dos casos de uso antecipa a validação de entradas (RNF06) antes de programar.
-
-### 5.3 Melhorias futuras
-
-- Persistência dos dados (arquivo ou banco), pois hoje tudo é perdido ao encerrar.
-- Interface gráfica ou web, com perfis de acesso (Gerente e Atendente) e autenticação.
-- Associar o pedido a um cliente e a um funcionário responsável, o que dá uso aos cadastros RF03 e RF04, hoje isolados.
-- Cancelamento e edição de pedidos, divisão de conta, gorjeta e novas formas de pagamento (basta uma nova `EstrategiaPagamento`).
-- Relatórios de vendas por período e por item, e controle de estoque.
