@@ -23,8 +23,6 @@
 
 **Propósito.** O sistema gerencia o fluxo operacional de um restaurante de salão: cadastro de mesas, cardápio, clientes e funcionários; abertura de pedidos por mesa; acompanhamento da produção (Pendente → Em Preparo → Pronto → Entregue); e fechamento da conta com pagamento.
 
-**Contexto de uso.** O sistema roda em um único computador do restaurante, em modo texto, com **menu numerado**, e mantém os dados em memória durante a execução.
-
 **Público-alvo.**
 
 | Ator | Papel |
@@ -32,18 +30,6 @@
 | **Gerente** | Configura o restaurante (mesas, cardápio, funcionários) e acompanha a visão geral. |
 | **Atendente** | Opera o salão: cadastra clientes, abre pedidos, lança itens, avança status e fecha contas. |
 | **Cliente** | Escolhe a forma de pagamento ao fechar a conta. |
-
-### 1.2 Problema resolvido
-
-Sem controle, o atendimento perde o rastro de quais mesas estão ocupadas, em que etapa está cada pedido e quanto cobrar de cada cliente. O sistema centraliza esse controle, impede abrir dois pedidos na mesma mesa e calcula automaticamente o valor final conforme a forma de pagamento.
-
-### 1.3 Funcionalidades contempladas (dentro do escopo)
-
-Cadastros (mesas, itens, clientes, funcionários); listagem de mesas com status; abertura de pedido; lançamento de itens e cálculo do total; avanço de status; pagamento com taxa (cartão) ou desconto (dinheiro/Pix); liberação da mesa; visão geral.
-
-### 1.4 Fora do escopo
-
-Persistência em banco de dados; interface gráfica ou web; controle de estoque; folha de pagamento; reservas de mesa; emissão de nota fiscal; autenticação de usuários; divisão de conta e gorjeta; cancelamento ou edição de pedidos.
 
 ---
 
@@ -53,19 +39,19 @@ Persistência em banco de dados; interface gráfica ou web; controle de estoque;
 
 | ID | Requisito | Verificação |
 | --- | --- | --- |
-| RF01 | Cadastrar mesas com número e capacidade. | Mesa aparece na listagem. |
-| RF02 | Cadastrar itens do cardápio com nome, preço e categoria. | Item disponível em novos pedidos. |
-| RF03 | Cadastrar clientes (nome, CPF, telefone, código). | Cliente armazenado no restaurante. |
-| RF04 | Cadastrar funcionários (nome, CPF, telefone, cargo, salário). | Funcionário armazenado. |
-| RF05 | Listar mesas com status livre/ocupada. | Status correto de cada mesa. |
-| RF06 | Abrir pedido associado a uma mesa livre. | Pedido criado e mesa ocupada. |
-| RF07 | Lançar itens do cardápio em um pedido. | Itens adicionados ao pedido. |
-| RF08 | Calcular o total do pedido. | Total = soma dos preços. |
-| RF09 | Avançar status: Pendente, Em Preparo, Pronto, Entregue. | Cada avanço muda para o estágio seguinte. |
-| RF10 | Escolher forma de pagamento (cartão ou dinheiro/Pix). | Duas opções no fechamento. |
-| RF11 | Calcular valor final com taxa ou desconto. | Cartão: total × 1,02. Dinheiro/Pix: total × 0,95. |
-| RF12 | Liberar a mesa ao fechar a conta. | Mesa volta a livre. |
-| RF13 | Exibir visão geral (mesas, ocupação, total de pedidos). | Três dados exibidos. |
+| RF01 | O sistema deve permitir cadastrar mesas com número e capacidade. | Mesa aparece na listagem. |
+| RF02 | O sistema deve permitir cadastrar itens do cardápio com nome, preço e categoria. | Item disponível em novos pedidos. |
+| RF03 | O sistema deve permitir cadastrar clientes (nome, CPF, telefone, código). | Cliente armazenado no restaurante. |
+| RF04 | O sistema deve permitir cadastrar funcionários (nome, CPF, telefone, cargo, salário). | Funcionário armazenado. |
+| RF05 | O sistema deve permitir listar mesas com status livre/ocupada. | Status correto de cada mesa. |
+| RF06 | O sistema deve permitir abrir pedido associado a uma mesa livre. | Pedido criado e mesa ocupada. |
+| RF07 | O sistema deve permitir lançar itens do cardápio em um pedido. | Itens adicionados ao pedido. |
+| RF08 | O sistema deve permitir calcular o total do pedido. | Total = soma dos preços. |
+| RF09 | O sistema deve permitir avançar status: Pendente, Em Preparo, Pronto, Entregue. | Cada avanço muda para o estágio seguinte. |
+| RF10 | O sistema deve permitir escolher forma de pagamento (cartão ou dinheiro/Pix). | Duas opções no fechamento. |
+| RF11 | O sistema deve permitir calcular valor final com taxa ou desconto. | Cartão: total × 1,02. Dinheiro/Pix: total × 0,95. |
+| RF12 | O sistema deve permitir liberar a mesa ao fechar a conta. | Mesa volta a livre. |
+| RF13 | O sistema deve permitir exibir visão geral (mesas, ocupação, total de pedidos). | Três dados exibidos. |
 
 ### 2.2 Requisitos não funcionais
 
@@ -87,46 +73,6 @@ Persistência em banco de dados; interface gráfica ou web; controle de estoque;
 | RN03 | Todo pedido nasce Pendente e avança só na ordem Pendente, Em Preparo, Pronto, Entregue. |
 | RN04 | Cartão: +2% sobre o total. Dinheiro/Pix: −5%. |
 | RN05 | A conta só é encerrada com o pedido Entregue. Se o pedido ainda não estiver Entregue ao fechar a conta, o sistema o avança, estágio por estágio e respeitando a RN03, até Entregue antes de encerrar. |
-
-### 2.4 Documento de requisitos
-
-#### 2.4.1 Introdução
-
-Este documento especifica os requisitos do Sistema de Gerenciamento de Restaurante, cujo escopo está na seção 1. Os requisitos aqui são a base dos casos de uso (2.6), do modelo de classes (2.7 e 3.1) e do protótipo (4).
-
-#### 2.4.2 Matriz de rastreabilidade
-
-| Requisito / Regra | Caso(s) de uso | Classe(s) principal(is) | Tela(s) |
-| --- | --- | --- | --- |
-| RF01 | UC01 | `Restaurante`, `Mesa` | T02 |
-| RF02 | UC02 | `Restaurante`, `ItemCardapio` | T03 |
-| RF03 | UC09 | `Restaurante`, `Cliente`, `Pessoa` | T04 |
-| RF04 | UC10 | `Restaurante`, `Funcionario`, `Pessoa` | T05 |
-| RF05 | UC03 | `Restaurante`, `Mesa` | T06 |
-| RF06 | UC03 | `Restaurante`, `Pedido`, `Mesa` | T06 |
-| RF07 | UC04 | `Pedido`, `ItemCardapio` | T07 |
-| RF08 | UC04 | `Pedido` | T07 |
-| RF09 | UC05 | `Pedido`, `EstadoPedido` e subclasses | T08 |
-| RF10 | UC06 | `Restaurante`, `Pagamento` | T09 |
-| RF11 | UC07 | `Pagamento`, `EstrategiaPagamento` e subclasses | T10 |
-| RF12 | UC06 | `Mesa`, `Restaurante` | T09 |
-| RF13 | UC08 | `Restaurante` | T11 |
-| RN01 | UC03 | `Mesa`, `Restaurante` | T06 |
-| RN02 | UC03, UC06 | `Mesa`, `Restaurante` | T06, T09 |
-| RN03 | UC05 | `EstadoPedido` e subclasses | T08 |
-| RN04 | UC07 | `PagamentoCartao`, `PagamentoDinheiroPix` | T10 |
-| RN05 | UC06 | `Restaurante`, `Pedido` | T09 |
-
-| RNF | Onde é atendido |
-| --- | --- |
-| RNF01 | Coleções em memória (`list`) em `Restaurante`. |
-| RNF02 | Menu numerado (T01) e mensagens `[ERRO]`/`[AVISO]` em todas as telas. |
-| RNF03 | Atributos privados (`_cpf`, `_salario`...) + `property` em `Pessoa`, `Cliente`, `Funcionario`. |
-| RNF04 | Pacotes `models`, `core`, `patterns`; padrões State e Strategy. |
-| RNF05 | Somente biblioteca padrão do Python 3.8+. |
-| RNF06 | Validação com repetição da solicitação nos fluxos alternativos dos UCs. |
-
----
 
 ### 2.5 Diagrama de casos de uso
 
