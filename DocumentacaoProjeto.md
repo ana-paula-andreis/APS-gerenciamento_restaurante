@@ -1,7 +1,10 @@
 # Documentação do Projeto — Sistema de Gerenciamento de Restaurante
 
-**Disciplina:** Análise e Projeto de Sistemas (APS) — 2026/2 · **Professor:** Mateus de Freitas Invernisi
-**Aluno:** [SEU NOME COMPLETO]
+**Disciplina:** Análise e Projeto de Sistemas
+
+**Professor:** Mateus de Freitas Invernisi
+
+**Aluno:** Ana Paula de Oliveira Andreis
 
 ## Sumário
 
